@@ -1,0 +1,15 @@
+node_modules
+dist
+.vercel
+data/twiggy.db
+data/twiggy.db-wal
+data/twiggy.db-shm
+data/*.db
+data/*.db-*
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.log
+.DS_Store
+tmp

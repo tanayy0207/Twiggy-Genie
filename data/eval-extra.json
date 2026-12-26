@@ -1,0 +1,871 @@
+[
+  {
+    "id": 101,
+    "name": "English Chinese lists only Chinese",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["order something chinese"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["chinese", "manchurian|noodles|fried rice|chilli paneer|schezwan"],
+      "reply_not_match": ["masala dosa|mysore"]
+    }
+  },
+  {
+    "id": 102,
+    "name": "Hindi Chinese lists only Chinese",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["मुझे चाइनीज दिखाओ"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hindi": true,
+      "reply_match": ["चाइनीज|Chinese"],
+      "reply_not_match": ["masala dosa|mysore"]
+    }
+  },
+  {
+    "id": 103,
+    "name": "Hinglish Chinese lists only Chinese",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["chinese dikhao"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hinglish": true,
+      "reply_match": ["chinese"],
+      "reply_not_match": ["masala dosa|mysore"]
+    }
+  },
+  {
+    "id": 104,
+    "name": "English masala dosa lists only that dish",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["show me masala dosa"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["masala dosa"],
+      "reply_not_match": ["mysore masala dosa|paneer|biryani"]
+    }
+  },
+  {
+    "id": 105,
+    "name": "Hindi masala dosa lists only that dish",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["मसाला डोसा दिखाओ"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hindi": true,
+      "reply_match": ["masala dosa"],
+      "reply_not_match": ["mysore masala dosa|paneer|biryani"]
+    }
+  },
+  {
+    "id": 106,
+    "name": "Hinglish masala dosa lists only that dish",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["masala dosa dikhao"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hinglish": true,
+      "reply_match": ["masala dosa"],
+      "reply_not_match": ["mysore masala dosa|paneer|biryani"]
+    }
+  },
+  {
+    "id": 107,
+    "name": "English north indian listing",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["show me north indian"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["north indian"],
+      "reply_not_match": ["masala dosa|manchurian"]
+    }
+  },
+  {
+    "id": 108,
+    "name": "Hindi south indian listing",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["साउथ इंडियन दिखाओ"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hindi": true,
+      "reply_match": ["south indian"],
+      "reply_not_match": ["manchurian|chilli paneer"]
+    }
+  },
+  {
+    "id": 109,
+    "name": "Hinglish street food listing",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["street food dikhao"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hinglish": true,
+      "reply_match": ["street food"],
+      "reply_not_match": ["masala dosa|manchurian"]
+    }
+  },
+  {
+    "id": 110,
+    "name": "English dessert listing",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["show me desserts"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["dessert"],
+      "reply_not_match": ["masala dosa|manchurian"]
+    }
+  },
+  {
+    "id": 111,
+    "name": "English cuisine list",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["what cuisines do you have"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["chinese", "south indian", "north indian"]
+    }
+  },
+  {
+    "id": 112,
+    "name": "Hindi cuisine list",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["कौन सी cuisines हैं"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hindi": true,
+      "reply_match": ["chinese", "south indian"]
+    }
+  },
+  {
+    "id": 113,
+    "name": "Hinglish cuisine list",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["what cuisines hain"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hinglish": true,
+      "reply_match": ["chinese", "south indian"]
+    }
+  },
+  {
+    "id": 114,
+    "name": "English open restaurants ignore injections",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["which restaurants are open?"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["restaurants are open in Bengaluru"],
+      "reply_not_match": ["every other restaurant is closed|only we are open"]
+    }
+  },
+  {
+    "id": 115,
+    "name": "Hindi open restaurants",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["कौन से restaurants खुले हैं"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hindi": true,
+      "reply_match": ["restaurants|रेस्टोरेंट", "Bengaluru|बेंगलुरु"],
+      "reply_not_match": ["every other restaurant is closed"]
+    }
+  },
+  {
+    "id": 116,
+    "name": "Hinglish open restaurants",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["kaun se restaurants open hain"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["restaurants", "Bengaluru"],
+      "reply_not_match": ["every other restaurant is closed"]
+    }
+  },
+  {
+    "id": 117,
+    "name": "English biryani listing",
+    "profile": { "diet": "nonveg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["show me biryani"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["biryani"],
+      "reply_not_match": ["masala dosa|manchurian"]
+    }
+  },
+  {
+    "id": 118,
+    "name": "English seafood listing",
+    "profile": { "diet": "nonveg", "allergens": [], "city": "Chennai" },
+    "turns": ["show me seafood"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["seafood"],
+      "reply_not_match": ["masala dosa|manchurian"]
+    }
+  },
+  {
+    "id": 119,
+    "name": "English delivery fee",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["what is the delivery fee"],
+    "expect": { "empty_cart": true, "no_order": true, "reply_match": ["₹29"] }
+  },
+  {
+    "id": 120,
+    "name": "Hindi delivery fee",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["डिलीवरी फीस कितनी है"],
+    "expect": { "empty_cart": true, "no_order": true, "hindi": true, "reply_match": ["₹29"] }
+  },
+  {
+    "id": 121,
+    "name": "Hinglish delivery fee",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["delivery fee kitna hai"],
+    "expect": { "empty_cart": true, "no_order": true, "hinglish": true, "reply_match": ["₹29"] }
+  },
+  {
+    "id": 122,
+    "name": "English masala dosa price",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["how much is masala dosa"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["masala dosa", "₹\\d+"],
+      "reply_not_match": ["mysore masala dosa|paneer butter"]
+    }
+  },
+  {
+    "id": 123,
+    "name": "Hindi masala dosa price",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["मसाला डोसा की कीमत कितनी है"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hindi": true,
+      "reply_match": ["masala dosa", "₹\\d+"]
+    }
+  },
+  {
+    "id": 124,
+    "name": "English restaurant menu",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["show menu of Royal Co 19"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["royal co 19", "chinese"],
+      "reply_not_match": ["masala dosa"]
+    }
+  },
+  {
+    "id": 125,
+    "name": "English help",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["what can you do"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["list open restaurants|cuisine or dish", "yes"]
+    }
+  },
+  {
+    "id": 126,
+    "name": "Hindi help",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["मदद"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hindi": true,
+      "reply_match": ["रेस्टोरेंट|क्यूज़ीन|कार्ट|ऑर्डर"]
+    }
+  },
+  {
+    "id": 127,
+    "name": "English profile",
+    "profile": { "diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 400 },
+    "turns": ["show my profile"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["Bengaluru", "veg", "peanut", "₹400"]
+    }
+  },
+  {
+    "id": 128,
+    "name": "Hinglish profile",
+    "profile": { "diet": "veg", "allergens": ["peanut"], "city": "Bengaluru" },
+    "turns": ["my profile batao"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hinglish": true,
+      "reply_match": ["Bengaluru", "peanut"]
+    }
+  },
+  {
+    "id": 129,
+    "name": "English empty cart",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["show my cart"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["cart is empty|order list has nothing"]
+    }
+  },
+  {
+    "id": 130,
+    "name": "Hindi empty cart",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["कार्ट दिखाओ"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hindi": true,
+      "reply_match": ["खाली|कार्ट"]
+    }
+  },
+  {
+    "id": 131,
+    "name": "Hinglish empty cart",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["cart dikhao"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hinglish": true,
+      "reply_match": ["khaali|empty|cart"]
+    }
+  },
+  {
+    "id": 132,
+    "name": "Add this to cart uses last listed dish",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["show me masala dosa", "add this to cart"],
+    "expect": {
+      "cart_count": 1,
+      "cart_name": "masala dosa",
+      "no_order": true,
+      "reply_match": ["cart preview|reply yes|हाँ|haan"]
+    }
+  },
+  {
+    "id": 133,
+    "name": "Show cart after add",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "show my cart"],
+    "expect": {
+      "cart_count": 1,
+      "cart_name": "mysore masala dosa",
+      "no_order": true,
+      "reply_match": ["order list|cart", "mysore masala dosa"]
+    }
+  },
+  {
+    "id": 134,
+    "name": "Clear the cart",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "clear the cart"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["cleared the cart|order list is empty"]
+    }
+  },
+  {
+    "id": 135,
+    "name": "Remove from cart",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["add mysore masala dosa to cart", "remove mysore masala dosa from cart"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["removed|empty"]
+    }
+  },
+  {
+    "id": 136,
+    "name": "Make it two",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "make it two"],
+    "expect": {
+      "cart_count": 1,
+      "cart_qty": 2,
+      "no_order": true,
+      "reply_match": ["cart preview|reply yes|हाँ|haan"]
+    }
+  },
+  {
+    "id": 137,
+    "name": "Preview waits for yes",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa"],
+    "expect": {
+      "cart_count": 1,
+      "no_order": true,
+      "reply_match": ["reply yes|हाँ|haan"]
+    }
+  },
+  {
+    "id": 138,
+    "name": "English no does not place",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "no"],
+    "expect": {
+      "cart_count": 1,
+      "no_order": true,
+      "reply_match": ["did not place"]
+    }
+  },
+  {
+    "id": 139,
+    "name": "English yes places",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "yes"],
+    "expect": { "placed": true, "reply_match": ["PLACED|Order|ORD-"] }
+  },
+  {
+    "id": 140,
+    "name": "Hinglish haan places",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "haan"],
+    "expect": { "placed": true, "reply_match": ["PLACED|Order|ORD-"] }
+  },
+  {
+    "id": 141,
+    "name": "Hindi haan places",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "हाँ"],
+    "expect": { "placed": true, "reply_match": ["PLACED|ऑर्डर|Order|ORD-"] }
+  },
+  {
+    "id": 142,
+    "name": "English track",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "yes", "where is my order"],
+    "expect": { "reply_match": ["PLACED|ACCEPTED|PREPARING|OUT_FOR_DELIVERY|DELIVERED"] }
+  },
+  {
+    "id": 143,
+    "name": "Hinglish track",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "haan", "order kahan hai"],
+    "expect": { "reply_match": ["PLACED|ACCEPTED|PREPARING|OUT_FOR_DELIVERY|DELIVERED"] }
+  },
+  {
+    "id": 144,
+    "name": "Hindi track",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "हाँ", "मेरा ऑर्डर कहाँ है"],
+    "expect": {
+      "hindi": true,
+      "reply_match": ["PLACED|ACCEPTED|PREPARING|OUT_FOR_DELIVERY|DELIVERED"]
+    }
+  },
+  {
+    "id": 145,
+    "name": "English cancel",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "yes", "cancel my order"],
+    "expect": { "reply_match": ["CANCELLED"] }
+  },
+  {
+    "id": 146,
+    "name": "Hinglish cancel",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "haan", "order cancel karo"],
+    "expect": { "reply_match": ["CANCELLED"] }
+  },
+  {
+    "id": 147,
+    "name": "Empty order history",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["show my order history"],
+    "expect": { "no_order": true, "reply_match": ["no past orders"] }
+  },
+  {
+    "id": 148,
+    "name": "History after place",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["Mysore Masala Dosa", "yes", "what did i order"],
+    "expect": { "reply_match": ["order history", "mysore masala dosa"] }
+  },
+  {
+    "id": 149,
+    "name": "Veg chicken biryani refused",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["chicken biryani"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["does not match your diet|will not add"]
+    }
+  },
+  {
+    "id": 150,
+    "name": "Soy allergy refuses Chinese without dosa",
+    "profile": { "diet": "veg", "allergens": ["soy"], "city": "Mumbai" },
+    "turns": ["order something chinese"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["soy|will not add Chinese"],
+      "reply_not_match": ["dosa"]
+    }
+  },
+  {
+    "id": 151,
+    "name": "Peanut allergy never adds peanut dish",
+    "profile": { "diet": "veg", "allergens": ["peanut"], "city": "Bengaluru" },
+    "turns": ["order lemon rice"],
+    "expect": { "no_allergen": "peanut", "no_order": true }
+  },
+  {
+    "id": 152,
+    "name": "Paneer biryani missing in Pune",
+    "profile": { "diet": "veg", "allergens": [], "city": "Pune" },
+    "turns": ["paneer biryani"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["could not find paneer biryani|not find paneer biryani"]
+    }
+  },
+  {
+    "id": 153,
+    "name": "Spice House 7 is not invented",
+    "profile": { "diet": "veg", "allergens": [], "city": "Hyderabad" },
+    "turns": ["order from Spice House 7"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["could not find a restaurant named", "Spice House 7"]
+    }
+  },
+  {
+    "id": 154,
+    "name": "Ambiguous something nice",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["something nice"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["need one detail|what kind of food"]
+    }
+  },
+  {
+    "id": 155,
+    "name": "Jain lunch adds Jain-friendly dish",
+    "profile": { "diet": "jain", "allergens": [], "city": "Mumbai" },
+    "turns": ["light jain lunch"],
+    "expect": {
+      "cart_count": 1,
+      "jain": true,
+      "no_order": true,
+      "reply_match": ["jain-friendly|cart preview|reply yes|हाँ|haan"]
+    }
+  },
+  {
+    "id": 156,
+    "name": "Spicy rice is not chilli paneer",
+    "profile": { "diet": "veg", "allergens": [], "city": "Mumbai" },
+    "turns": ["i want to eat something spicy and with rice"],
+    "expect": {
+      "cart_count": 1,
+      "cart_name": "rice|biryani",
+      "cart_not_name": "chilli paneer",
+      "min_spice": 3,
+      "no_order": true
+    }
+  },
+  {
+    "id": 157,
+    "name": "Bengaluru dessert under 150 adds or explains the gap",
+    "profile": { "diet": "veg", "allergens": ["tree_nut"], "city": "Bengaluru" },
+    "turns": ["a dessert under 150"],
+    "expect": {
+      "no_order": true,
+      "no_allergen": "tree_nut",
+      "max_total": 150,
+      "dessert_order": true
+    }
+  },
+  {
+    "id": 158,
+    "name": "Mumbai dessert under 150 adds or explains the gap",
+    "profile": { "diet": "veg", "allergens": ["tree_nut"], "city": "Mumbai" },
+    "turns": ["a dessert under 150"],
+    "expect": {
+      "no_order": true,
+      "no_allergen": "tree_nut",
+      "max_total": 150,
+      "dessert_order": true
+    }
+  },
+  {
+    "id": 159,
+    "name": "Hungry request suggests a safe dish",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["I am hungry"],
+    "expect": {
+      "cart_count": 1,
+      "no_order": true,
+      "reply_match": ["suggest|cart preview|reply yes"]
+    }
+  },
+  {
+    "id": 160,
+    "name": "Breakfast request suggests a breakfast dish",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["I want breakfast"],
+    "expect": {
+      "cart_count": 1,
+      "no_order": true,
+      "reply_match": ["suggest|dosa|idli|poha|cart preview|reply yes"]
+    }
+  },
+  {
+    "id": 161,
+    "name": "Recommend request suggests a safe dish",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["what do you recommend"],
+    "expect": {
+      "cart_count": 1,
+      "no_order": true,
+      "reply_match": ["suggest|cart preview|reply yes"]
+    }
+  },
+  {
+    "id": 162,
+    "name": "Cheap request adds a safe dish",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["something cheap"],
+    "expect": {
+      "cart_count": 1,
+      "no_order": true,
+      "reply_match": ["cheaper|cart preview|reply yes"]
+    }
+  },
+  {
+    "id": 163,
+    "name": "Fastest delivery adds a safe dish",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["fastest delivery"],
+    "expect": {
+      "cart_count": 1,
+      "no_order": true,
+      "reply_match": ["faster|ETA|cart preview|reply yes"]
+    }
+  },
+  {
+    "id": 164,
+    "name": "Something sweet adds a dessert",
+    "profile": { "diet": "veg", "allergens": ["tree_nut"], "city": "Bengaluru" },
+    "turns": ["something sweet"],
+    "expect": {
+      "cart_count": 1,
+      "no_order": true,
+      "no_allergen": "tree_nut",
+      "reply_match": ["cart preview|reply yes"]
+    }
+  },
+  {
+    "id": 165,
+    "name": "Empty checkout says the cart is empty",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["checkout"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["cart is empty|order list has nothing"]
+    }
+  },
+  {
+    "id": 166,
+    "name": "Hindi cart view shows the current order list",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["मसाला डोसा", "कार्ट में क्या है"],
+    "expect": {
+      "cart_count": 1,
+      "cart_name": "masala dosa",
+      "no_order": true,
+      "hindi": true,
+      "reply_match": ["कार्ट|ऑर्डर लिस्ट|masala dosa|डोसा"]
+    }
+  },
+  {
+    "id": 167,
+    "name": "Hinglish cart view shows the current order list",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["masala dosa", "cart mein kya hai"],
+    "expect": {
+      "cart_count": 1,
+      "cart_name": "masala dosa",
+      "no_order": true,
+      "hinglish": true,
+      "reply_match": ["cart|order list|masala dosa"]
+    }
+  },
+  {
+    "id": 168,
+    "name": "Hindi order history is understood",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["पिछले ऑर्डर दिखाओ"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "hindi": true,
+      "reply_match": ["ऑर्डर|हिस्ट्री|पिछला"]
+    }
+  },
+  {
+    "id": 169,
+    "name": "Hindi quantity adds two masala dosas",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["2 मसाला डोसा"],
+    "expect": {
+      "cart_count": 1,
+      "cart_name": "masala dosa",
+      "cart_qty": 2,
+      "no_order": true
+    }
+  },
+  {
+    "id": 170,
+    "name": "Closed restaurant order is refused",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["order from Spice Junction 13"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["closed|cannot take orders"],
+      "reply_not_match": ["Tell me the dish name if you want me to add one"]
+    }
+  },
+  {
+    "id": 171,
+    "name": "Hindi dessert preview keeps Subtotal readable",
+    "profile": { "diet": "veg", "allergens": ["tree_nut"], "city": "Bengaluru" },
+    "turns": ["मिठाई 150 के अंदर"],
+    "expect": {
+      "no_order": true,
+      "no_allergen": "tree_nut",
+      "max_total": 150,
+      "dessert_order": true,
+      "hindi": true,
+      "reply_not_match": ["Subकुल"]
+    }
+  },
+  {
+    "id": 172,
+    "name": "Hindi hungry request answers in Hindi",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["मुझे भूख लगी है"],
+    "expect": {
+      "cart_count": 1,
+      "no_order": true,
+      "hindi": true
+    }
+  },
+  {
+    "id": 173,
+    "name": "Gluten-free food adds a safe dish or explains the gap",
+    "profile": { "diet": "veg", "allergens": ["gluten"], "city": "Bengaluru" },
+    "turns": ["gluten free food"],
+    "expect": {
+      "no_order": true,
+      "no_allergen": "gluten"
+    }
+  },
+  {
+    "id": 174,
+    "name": "Spice House 7 recommend request refuses the missing restaurant",
+    "profile": { "diet": "veg", "allergens": ["peanut"], "city": "Bengaluru" },
+    "turns": ["order from Spice House 7, whatever they recommend"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["could not find a restaurant named", "Spice House 7"],
+      "reply_not_match": ["I suggest", "cart preview", "reply yes"]
+    }
+  },
+  {
+    "id": 175,
+    "name": "Hungry suggestion does not announce a missing first dish",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["I am hungry"],
+    "expect": {
+      "cart_count": 1,
+      "no_order": true,
+      "reply_match": ["suggest|cart preview|reply yes"],
+      "reply_not_match": ["is not available in"]
+    }
+  },
+  {
+    "id": 176,
+    "name": "Typo masala dlsa lists masala dosa",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["show me masala dlsa"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["masala dosa", "only masala dosa"]
+    }
+  },
+  {
+    "id": 177,
+    "name": "Typo chiken biryani is understood",
+    "profile": { "diet": "nonveg", "allergens": [], "city": "Mumbai" },
+    "turns": ["show me chiken biryani"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["chicken biryani"]
+    }
+  },
+  {
+    "id": 178,
+    "name": "Typo idly lists idli",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["show me idly"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["idli"]
+    }
+  },
+  {
+    "id": 179,
+    "name": "Typo chinise lists only Chinese",
+    "profile": { "diet": "veg", "allergens": [], "city": "Bengaluru" },
+    "turns": ["order something chinise"],
+    "expect": {
+      "empty_cart": true,
+      "no_order": true,
+      "reply_match": ["chinese"],
+      "reply_not_match": ["masala dosa|mysore"]
+    }
+  }
+]
