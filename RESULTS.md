@@ -385,8 +385,3 @@ Visibility: public
 Branch: `main`
 
 `.env`, `.env.local`, the account database, and `node_modules` were not uploaded.
-
-## Not yet measured
-
-- Cursor / Claude Desktop GUI session
-- A fresh Gemini eval with token usage, after the quota reset
